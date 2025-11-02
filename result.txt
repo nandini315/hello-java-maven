@@ -1,0 +1,130 @@
+Task 8: Run a Simple Java Maven Build Job in Jenkins
+Objective:-
+
+Learn how to use Jenkins to build a simple Java application using Maven — the first step into CI/CD automation.
+
+⚙️ Tools Used
+Tool	Version	Description
+Java JDK	11	To compile and run Java programs
+Apache Maven	3.9.11	Build and dependency management
+Jenkins	LTS	Continuous Integration server
+Git & GitHub	Latest	Source code version control and remote repo
+🧱Project Structure
+hello-java-maven/
+ ├── src/
+ │   └── main/java/HelloWorld.java
+ ├── pom.xml
+ ├── README.md
+ └── result.txt
+
+
+ HelloWorld.java
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Jenkins + Maven!");
+    }
+}
+
+⚙️ pom.xml
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>hello-java-maven</artifactId>
+  <version>1.0</version>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version>
+        <configuration>
+          <source>1.8</source>
+          <target>1.8</target>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+
+🐳 Jenkins Setup (via Docker)
+docker run -d -p 8080:8080 -p 50000:50000 --name jenkins jenkins/jenkins:lts
+
+
+Then:
+
+Open http://localhost:8080
+
+Unlock Jenkins using initial password:
+
+docker exec -it jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+
+
+Install Suggested Plugins
+
+Create user: admin / admin123
+
+Maven Configuration in Jenkins
+
+Navigate to:
+Manage Jenkins → Tools → Global Tool Configuration
+
+Under Maven Installations:
+
+Name → Maven-3.9.11
+
+Uncheck “Install automatically”
+
+Path → C:\Program\Apache\Maven\apache-maven-3.9.11
+
+Save ✅
+
+Creating Jenkins Freestyle Job
+
+New Item → Freestyle Project
+
+Name → hello-java-maven-job
+
+Source Code Management:
+
+Select Git
+
+Repository URL → https://github.com/nandini315/hello-java-maven.git
+
+Branch → main
+
+Build Section:
+
+Add build step → Invoke top-level Maven targets
+
+Goals → clean package
+
+Maven Version → Maven-3.9.11
+
+Save and click Build Now
+
+🧾 Console Output (Expected)
+[INFO] Scanning for projects...
+[INFO] Building hello-java-maven 1.0
+[INFO] --- maven-clean-plugin:3.1.0:clean (default-clean) @ hello-java-maven ---
+[INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ hello-java-maven ---
+[INFO] BUILD SUCCESS
+Finished: SUCCESS
+
+
+✅ Result: Jenkins successfully built the Maven Java project.
+
+GitHub Repository
+
+https://github.com/nandini315/hello-java-maven
+
+Final Output
+
+✅ Jenkins + Maven integration successful
+✅ Java app compiled and packaged using Maven
+✅ Console output shows “BUILD SUCCESS”
+✅ Task 8 completed successfully 🎉
+
+ Submitted By
+
+Name: Nandini Rajendra Angadi 
+Task: #8 – Jenkins Maven Build
